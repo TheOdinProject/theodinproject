@@ -7,7 +7,7 @@ RSpec.describe Theme::SwitcherComponent, type: :component do
 
       render_inline(component)
 
-      expect(page).to have_link(href: '/themes?theme=light')
+      expect(page).to have_link('Light mode', href: '/themes?theme=light')
     end
   end
 
@@ -17,7 +17,7 @@ RSpec.describe Theme::SwitcherComponent, type: :component do
 
       render_inline(component)
 
-      expect(page).to have_link(href: '/themes?theme=dark')
+      expect(page).to have_link('Dark mode', href: '/themes?theme=dark')
     end
   end
 end
