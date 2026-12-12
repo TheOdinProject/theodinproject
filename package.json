@@ -38,5 +38,8 @@
     "stylelint": "^18.1.0",
     "stylelint-config-standard": "^41.1.0"
   },
-  "packageManager": "yarn@4.4.0"
+  "packageManager": "yarn@4.4.0",
+  "engines": {
+    "node": "^26.13"
+  }
 }
