@@ -16,7 +16,7 @@ RSpec.describe 'Lesson show sidebar' do
 
   before do
     sign_in(user)
-    page.driver.resize(1400, 900)
+    page.current_window.resize_to(1400, 900)
   end
 
   it 'keeps manually expanded sections open after navigating' do
