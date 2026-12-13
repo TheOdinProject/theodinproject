@@ -8,7 +8,7 @@ RSpec.describe Theme::SwitcherComponent, type: :component do
       render_inline(component)
 
       expect(page).to have_css("form[action='/themes?theme=light'] button[type='submit']")
-      expect(page).not_to have_link(href: '/themes?theme=light')
+      expect(page).to have_no_link(href: '/themes?theme=light')
     end
   end
 
@@ -19,7 +19,7 @@ RSpec.describe Theme::SwitcherComponent, type: :component do
       render_inline(component)
 
       expect(page).to have_css("form[action='/themes?theme=dark'] button[type='submit']")
-      expect(page).not_to have_link(href: '/themes?theme=dark')
+      expect(page).to have_no_link(href: '/themes?theme=dark')
     end
   end
 
@@ -28,6 +28,6 @@ RSpec.describe Theme::SwitcherComponent, type: :component do
 
     render_inline(component)
 
-    expect(page).not_to have_css('svg title')
+    expect(page).to have_no_css('svg title')
   end
 end
