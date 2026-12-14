@@ -65,7 +65,7 @@ group :development do
   gem 'rubocop-rails', require: false
   gem 'rubocop-rspec', require: false
   gem 'rubocop-rspec_rails', require: false
-  gem 'web-console', '~> 4.2'
+  gem 'web-console', '~> 4.3'
 end
 
 group :development, :test do
