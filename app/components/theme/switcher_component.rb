@@ -33,7 +33,7 @@ class Theme::SwitcherComponent < ApplicationComponent
   end
 
   def text
-    "#{current_theme.name.capitalize} mode"
+    "#{other_theme.name.capitalize} mode"
   end
 
   def other_theme
