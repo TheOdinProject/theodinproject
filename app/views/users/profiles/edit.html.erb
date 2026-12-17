@@ -74,13 +74,13 @@
               Reset progress
             <% end %>
             <%= link_to(
-                      registration_path(current_user),
-                      class: 'button button--secondary px-3 py-2 text-sm',
-                      data: {
-                        action: 'dialog-router#open:prevent visibility#off',
-                        dialog_router_id_param: 'delete_user_account',
-                        test_id: 'user-account-delete-btn'
-                      }
+                  registration_path(current_user),
+                  class: 'button button--secondary px-3 py-2 text-sm',
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: 'delete_user_account',
+                    test_id: 'user-account-delete-btn'
+                  }
                 ) do %>
               <%= inline_svg_tag 'icons/trash.svg', class: '-ml-0.5 mr-2 h-4 w-4 text-red-700 dark:text-red-500', aria: true, title: 'Trash can icon' %>
               Delete account
