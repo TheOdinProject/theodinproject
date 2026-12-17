@@ -10,7 +10,16 @@
     </div>
 
     <div class="flex gap-x-2 mt-4 sm:mt-0">
-      <%= link_to 'Delete', admin_announcement_path(@announcement), data: { turbo_method: :delete, turbo_confirm: 'Are you sure? this cannot be undone'}, class: 'button button--secondary p-1.5 text-red-600 border-red-600 hover:bg-red-600 hover:text-white focus:ring-0' %>
+      <%= link_to(
+            'Delete',
+            admin_announcement_path(@announcement),
+            data: {
+              action: 'dialog-router#open:prevent visibility#off',
+              dialog_router_id_param: 'delete_announcement',
+              test_id: 'delete-announcement-button'
+            },
+            class: 'button button--secondary p-1.5 text-red-600 border-red-600 hover:bg-red-600 hover:text-white focus:ring-0'
+      ) %>
       <%= link_to 'Edit', edit_admin_announcement_path(@announcement), class: 'button button--secondary p-1.5' %>
     </div>
   </div>
@@ -56,4 +65,18 @@
     <p class="text-sm font-medium leading-6 text-gray-800 dark:text-gray-200 py-4">Preview</p>
     <%= render AnnouncementComponent.new(announcement: @announcement, closeable: false) %>
   </div>
+
+  <%= render Overlays::DialogComponent.new(id: 'delete_announcement') do |component| %>
+    <div>
+      <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Delete announcement</h3>
+      <div class="mt-2">
+        <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to delete this announcement?</p>
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-row-reverse gap-x-2">
+      <%= button_to 'Delete', admin_announcement_path(@announcement), method: :delete, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-delete-announcement-button'} %>
+      <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+    </div>
+  <% end %>
 </div>
