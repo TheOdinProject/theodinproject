@@ -115,7 +115,7 @@
     </div>
 
     <div class="mt-5 flex flex-row-reverse gap-x-2">
-      <%= button_to 'Delete', registration_path(current_user), method: :delete, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-user-delete-account-btn'} %>
+      <%= button_to 'Delete', registration_path(current_user), method: :delete, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-user-account-delete-btn'} %>
       <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
     </div>
   <% end %>
