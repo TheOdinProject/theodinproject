@@ -29,19 +29,19 @@
           }
         ) %>
   </div>
+<% end %>
 
-  <%= render Overlays::DialogComponent.new(id: 'cancel_work') do |component| %>
-    <div>
-      <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Cancel</h3>
-      <div class="mt-2">
-        <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to cancel?</p>
-        <p class="text-sm text-gray-600 dark:text-gray-300">Your work will not be saved.</p>
-      </div>
+<%= render Overlays::DialogComponent.new(id: 'cancel_work') do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Cancel</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to cancel?</p>
+      <p class="text-sm text-gray-600 dark:text-gray-300">Your work will not be saved.</p>
     </div>
+  </div>
 
-    <div class="mt-5 flex flex-row-reverse gap-x-2">
-      <%= link_to 'Yes', announcement.new_record? ? admin_announcements_path : admin_announcement_path(announcement), class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-cancel-work-btn'} %>
-      <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">No</button>
-    </div>
-  <% end %>
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Yes', announcement.new_record? ? admin_announcements_path : admin_announcement_path(announcement), method: :get, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-cancel-work-btn'} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">No</button>
+  </div>
 <% end %>
