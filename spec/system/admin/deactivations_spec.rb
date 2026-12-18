@@ -1,7 +1,8 @@
 require 'rails_helper'
-include ActionView::RecordIdentifier
 
 RSpec.describe 'Admin team member deactivation' do
+  include ActionView::RecordIdentifier
+
   it 'deactivates a team member' do
     admin = create(:admin_user, :activated)
     other_admin = create(:admin_user, :activated, email: 'otheradmin@odin.com', password: 'password')
