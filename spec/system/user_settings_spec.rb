@@ -68,10 +68,8 @@ RSpec.describe 'User Profile' do
     context 'when the user confirms to proceed' do
       it 'deletes their account' do
         expect do
-
-            find(:test_id, 'user-account-delete-btn').click
-            find(:test_id, 'confirm-user-account-delete-btn').click
-
+          find(:test_id, 'user-account-delete-btn').click
+          find(:test_id, 'confirm-user-account-delete-btn').click
         end.to change { User.count }.by(-1)
 
         expect(page).to have_current_path(new_user_session_path)
