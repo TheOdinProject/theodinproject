@@ -74,8 +74,8 @@
                   admin_team_member_password_resets_path(team_member),
                   data: {
                     action: 'dialog-router#open:prevent visibility#off',
-                    dialog_router_id_param: 'reset_password',
-                    test_id: 'reset-password-btn'
+                    dialog_router_id_param: dom_id(team_member, :reset_password),
+                    test_id: dom_id(team_member, :reset_password_btn)
                   },
                   class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
                 ) do %>
@@ -169,7 +169,7 @@
   </div>
 <% end %>
 
-<%= render Overlays::DialogComponent.new(id: 'reset_password') do |component| %>
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :reset_password)) do |component| %>
   <div>
     <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Send password reset email</h3>
     <div class="mt-2">
@@ -178,7 +178,7 @@
   </div>
 
   <div class="mt-5 flex flex-row-reverse gap-x-2">
-    <%= button_to 'Send', admin_team_member_password_resets_path(team_member), class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-reset-password-btn'} %>
+    <%= button_to 'Send', admin_team_member_password_resets_path(team_member), class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_reset_password_btn)} %>
     <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
   </div>
 <% end %>
