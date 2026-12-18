@@ -12,11 +12,10 @@ RSpec.describe 'Admin team members reactivations' do
 
     within("#admin_user_#{deactivated_admin.id}") do
       find(:test_id, 'dropdown-button').click
-
-      accept_confirm do
-        click_on('Reactivate')
-      end
+      find(:test_id, dom_id(deactivated_admin, :reactivate_btn)).click
     end
+
+    find(:test_id, dom_id(deactivated_admin, :confirm_reactivate_btn)).click
 
     within('#team_members') do
       expect(page).to have_text(deactivated_admin.name)
