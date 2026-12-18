@@ -70,7 +70,15 @@
 
         <% if team_member.activated? %>
           <% dropdown.with_item do %>
-            <%= link_to admin_team_member_password_resets_path(team_member), data: { turbo_method: :post, turbo_confirm: 'Are you sure?' }, class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+            <%= link_to(
+                  admin_team_member_password_resets_path(team_member),
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: 'reset_password',
+                    test_id: 'reset-password-btn'
+                  },
+                  class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                ) do %>
               <%= inline_svg_tag 'icons/envelope.svg', class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 dark:text-gray-300 dark:group-hover:text-gray-400' %>
               Send password reset email
             <% end %>
@@ -133,6 +141,20 @@
 
   <div class="mt-5 flex flex-row-reverse gap-x-2">
     <%= button_to 'Remove', admin_team_member_path(team_member), method: :delete, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-remove-invitation-btn'} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: 'reset_password') do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Send password reset email</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to send the password reset email?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Send', admin_team_member_password_resets_path(team_member), class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-reset-password-btn'} %>
     <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
   </div>
 <% end %>
