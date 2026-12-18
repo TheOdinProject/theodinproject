@@ -1,4 +1,5 @@
 require 'rails_helper'
+include ActionView::RecordIdentifier
 
 RSpec.describe 'Admin team members reactivations' do
   it 'reactivates a team member' do
