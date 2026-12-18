@@ -122,7 +122,15 @@
 
         <% if team_member.deactivated? && AdminUserPolicy.new(current_admin_user).reactivate? %>
           <% dropdown.with_item do %>
-            <%= link_to admin_team_member_reactivation_path(team_member_id: team_member), data: { turbo_method: :put, turbo_confirm: 'Are you sure?' }, class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+            <%= link_to(
+                  admin_team_member_reactivation_path(team_member_id: team_member),
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: 'reactivate',
+                    test_id: 'reactivate-btn'
+                  },
+                  class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                ) do %>
               <%= inline_svg_tag 'icons/user-plus.svg', class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 dark:text-gray-300 dark:group-hover:text-gray-400' %>
               Reactivate
             <% end %>
@@ -199,6 +207,20 @@
 
   <div class="mt-5 flex flex-row-reverse gap-x-2">
     <%= button_to 'Deactivate', admin_team_member_deactivation_path(team_member), method: :put, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-deactivate-btn'} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: 'reactivate') do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Reactivate</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to reactivate their account?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Reactivate', admin_team_member_reactivation_path(team_member_id: team_member), method: :put, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: 'confirm-reactivate-btn'} %>
     <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
   </div>
 <% end %>
