@@ -58,9 +58,8 @@ RSpec.describe 'Admin announcements' do
 
       visit admin_announcement_path(announcement)
 
-      accept_confirm do
-        click_on('Delete')
-      end
+      find(:test_id, 'delete-announcement-button').click
+      find(:test_id, 'confirm-delete-announcement-button').click
 
       expect(page).to have_current_path(admin_announcements_path)
       expect(page).to have_no_text('Test Message')

@@ -38,14 +38,30 @@
 
         <% if team_member.awaiting_activation? %>
           <% dropdown.with_item do %>
-            <%= link_to admin_team_member_resend_invitation_path(team_member), data: { turbo_method: :post, turbo_confirm: 'Are you sure?' }, class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+            <%= link_to(
+                  admin_team_member_resend_invitation_path(team_member),
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: dom_id(team_member, :resend_invitation),
+                    test_id: dom_id(team_member, :resend_invitation_btn)
+                  },
+                  class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                ) do %>
               <%= inline_svg_tag 'icons/envelope.svg', class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 dark:text-gray-300 dark:group-hover:text-gray-400' %>
               Resend invite
             <% end %>
           <% end %>
 
           <% dropdown.with_item do %>
-            <%= link_to admin_team_member_path(team_member), data: { turbo_method: :delete, turbo_frame: '_top', turbo_confirm: 'Are you sure?' }, class: 'text-red-700 dark:text-red-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+            <%= link_to(
+                  admin_team_member_path(team_member),
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: dom_id(team_member, :remove_invitation),
+                    test_id: dom_id(team_member, :remove_invitation_btn)
+                  },
+                  class: 'text-red-700 dark:text-red-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                ) do %>
               <%= inline_svg_tag 'icons/trash.svg', class: 'mr-3 h-5 w-5 text-red-700 group-hover:text-red-600 dark:text-red-300 dark:group-hover:text-red-400' %>
               Remove
             <% end %>
@@ -54,7 +70,15 @@
 
         <% if team_member.activated? %>
           <% dropdown.with_item do %>
-            <%= link_to admin_team_member_password_resets_path(team_member), data: { turbo_method: :post, turbo_confirm: 'Are you sure?' }, class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+            <%= link_to(
+                  admin_team_member_password_resets_path(team_member),
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: dom_id(team_member, :reset_password),
+                    test_id: dom_id(team_member, :reset_password_btn)
+                  },
+                  class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                ) do %>
               <%= inline_svg_tag 'icons/envelope.svg', class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 dark:text-gray-300 dark:group-hover:text-gray-400' %>
               Send password reset email
             <% end %>
@@ -62,7 +86,15 @@
 
           <% if AdminUserPolicy.new(current_admin_user).reset_2fa? %>
             <% dropdown.with_item do %>
-              <%= link_to admin_team_member_two_factor_reset_path(team_member), data: { turbo_method: :put, turbo_frame: '_top', turbo_confirm: 'Are you sure?' }, class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+              <%= link_to(
+                    admin_team_member_two_factor_reset_path(team_member),
+                    data: {
+                      action: 'dialog-router#open:prevent visibility#off',
+                      dialog_router_id_param: dom_id(team_member, :reset_2fa),
+                      test_id: dom_id(team_member, :reset_2fa_btn)
+                    },
+                    class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                  ) do %>
                 <%= inline_svg_tag 'icons/arrow-path.svg', class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 dark:text-gray-300 dark:group-hover:text-gray-400' %>
                 Reset 2FA
               <% end %>
@@ -71,7 +103,15 @@
 
           <% if AdminUserPolicy.new(current_admin_user).deactivate? %>
             <% dropdown.with_item do %>
-              <%= link_to admin_team_member_deactivation_path(team_member), data: { turbo_method: :put, turbo_confirm: 'Are you sure?' }, class: 'text-red-700 dark:text-red-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+              <%= link_to(
+                    admin_team_member_deactivation_path(team_member),
+                    data: {
+                      action: 'dialog-router#open:prevent visibility#off',
+                      dialog_router_id_param: dom_id(team_member, :deactivate),
+                      test_id: dom_id(team_member, :deactivate_btn)
+                    },
+                    class: 'text-red-700 dark:text-red-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                  ) do %>
                 <%= inline_svg_tag 'icons/user-minus.svg', class: 'mr-3 h-5 w-5 text-red-700 group-hover:text-red-600 dark:text-red-300 dark:group-hover:text-red-400' %>
                 Deactivate
               <% end %>
@@ -82,7 +122,15 @@
 
         <% if team_member.deactivated? && AdminUserPolicy.new(current_admin_user).reactivate? %>
           <% dropdown.with_item do %>
-            <%= link_to admin_team_member_reactivation_path(team_member_id: team_member), data: { turbo_method: :put, turbo_confirm: 'Are you sure?' }, class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm' do %>
+            <%= link_to(
+                  admin_team_member_reactivation_path(team_member_id: team_member),
+                  data: {
+                    action: 'dialog-router#open:prevent visibility#off',
+                    dialog_router_id_param: dom_id(team_member, :reactivate),
+                    test_id: dom_id(team_member, :reactivate_btn)
+                  },
+                  class: 'text-gray-700 dark:text-gray-300 whitespace-nowrap group flex items-center px-3 py-2 text-sm'
+                ) do %>
               <%= inline_svg_tag 'icons/user-plus.svg', class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 dark:text-gray-300 dark:group-hover:text-gray-400' %>
               Reactivate
             <% end %>
@@ -92,3 +140,87 @@
     <% end %>
   </div>
 </li>
+
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :resend_invitation)) do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Resend invitation</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to resend the invitation?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Resend', admin_team_member_resend_invitation_path(team_member), class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_resend_invitation_btn)} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :remove_invitation)) do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Remove invitation</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to remove the invitation?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Remove', admin_team_member_path(team_member), method: :delete, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_remove_invitation_btn)} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :reset_password)) do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Send password reset email</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to send the password reset email?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Send', admin_team_member_password_resets_path(team_member), class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_reset_password_btn)} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :reset_2fa)) do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Reset 2FA</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to reset their 2FA (two-factor authentication)?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Reset', admin_team_member_two_factor_reset_path(team_member), method: :put, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_reset_2fa_btn)} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :deactivate)) do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Deactivate</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to deactivate their account?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Deactivate', admin_team_member_deactivation_path(team_member), method: :put, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_deactivate_btn)} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
+
+<%= render Overlays::DialogComponent.new(id: dom_id(team_member, :reactivate)) do |component| %>
+  <div>
+    <h3 id="dialog-title" class="text-base font-semibold text-gray-900 dark:text-white">Reactivate</h3>
+    <div class="mt-2">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Are you sure you want to reactivate their account?</p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-row-reverse gap-x-2">
+    <%= button_to 'Reactivate', admin_team_member_reactivation_path(team_member_id: team_member), method: :put, class: 'button button--danger bg-red-600 !px-3 !py-2 text-sm font-semibold min-w-0 focus:ring-0 focus:ring-offset-0', data: { test_id: dom_id(team_member, :confirm_reactivate_btn)} %>
+    <button type="button" data-action="overlays--dialog#close" class="button button--secondary px-3 py-2 text-sm font-semibold min-w-0">Cancel</button>
+  </div>
+<% end %>
