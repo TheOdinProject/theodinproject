@@ -5,7 +5,7 @@
 
     <% if defined?(current_user) && current_user.present? %>
       window.currentUserId = "<%= current_user.id %>"
-      window.currentUserName = "<%= current_user.username %>"
-    <% end %>
+      window.currentUsername = "<%= current_user.username %>"    
+      <% end %>
   </script>
 <% end %>

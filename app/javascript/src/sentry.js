@@ -10,7 +10,7 @@ if (SENTRY_DSN) {
     environment: 'production'
   })
 
-  if (currentUserSignedIn) {
+  if (currentUserSignedIn === 'true') {
     Sentry.setUser({
       id: currentUserId,
       name: currentUsername
