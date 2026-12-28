@@ -11,7 +11,7 @@ export default class TooltipController extends Controller {
     })
   }
 
-  destroy () {
+  disconnect  () {
     this.tippyInstance.destroy()
   }
 }
