@@ -23,7 +23,7 @@ module Admin
 
       if @announcement.save
         create_activity(@announcement, 'created')
-        redirect_to admin_announcement_path(@announcement)
+        redirect_to admin_announcement_path(@announcement), notice: 'Announcement created.'
       else
         render :new, status: :unprocessable_content
       end

@@ -26,7 +26,8 @@ RSpec.describe 'Admin learners' do
       click_on 'John'
     end
 
-    accept_confirm { find(:test_id, 'delete-button').click }
+    find(:test_id, 'delete-button').click
+    find(:test_id, 'confirm-delete-button').click
     expect(page).to have_text('Learner deleted')
 
     within(:test_id, 'learners-list') do

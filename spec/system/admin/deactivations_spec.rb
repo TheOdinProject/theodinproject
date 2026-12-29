@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Admin team member deactivation' do
+  include ActionView::RecordIdentifier
+
   it 'deactivates a team member' do
     admin = create(:admin_user, :activated)
     other_admin = create(:admin_user, :activated, email: 'otheradmin@odin.com', password: 'password')
@@ -11,11 +13,10 @@ RSpec.describe 'Admin team member deactivation' do
 
     within("#admin_user_#{other_admin.id}") do
       find(:test_id, 'dropdown-button').click
-
-      accept_confirm do
-        click_on('Deactivate')
-      end
+      find(:test_id, dom_id(other_admin, :deactivate_btn)).click
     end
+
+    find(:test_id, dom_id(other_admin, :confirm_deactivate_btn)).click
 
     within('#deactivated_team_members') do
       expect(page).to have_text(other_admin.name)
