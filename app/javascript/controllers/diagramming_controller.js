@@ -7,7 +7,7 @@ export default class DiagrammingController extends Controller {
   }
 
   async render () {
-    mermaid.initialize({ startOnLoad: false, theme: 'dark' })
+    mermaid.initialize({ startOnLoad: false, theme: 'classic-dark' })
     await mermaid.run()
   }
 }
