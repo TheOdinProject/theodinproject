@@ -651,7 +651,7 @@ DEPENDENCIES
   erb_lint (~> 0.9)
   factory_bot_rails (~> 6.5)
   faraday-retry (~> 2.4)
-  flipper (~> 1.3)
+  flipper (~> 1.5)
   flipper-active_record (~> 1.2)
   flipper-ui (~> 1.5)
   friendly_id (~> 5.7)
