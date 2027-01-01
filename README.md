@@ -8,7 +8,7 @@ Some of the topics we cover include:
 -   Ruby on Rails
 -   SQL
 -   HTML and CSS
--   Javascript
+-   JavaScript
 -   Node
 -   React
 -   How to go about getting a job in the industry
